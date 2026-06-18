@@ -7,6 +7,7 @@ import {
   Phone,
   Search,
   Star,
+  ThumbsDown,
   UserRound,
   XCircle
 } from 'lucide-vue-next'
@@ -45,17 +46,19 @@ const filteredBids = computed(() => {
 const pendingBids = computed(() => filteredBids.value.filter((bid) => bid.bidStatus === 'pending'))
 const selectedBids = computed(() => filteredBids.value.filter((bid) => bid.bidStatus === 'selected'))
 const completedBids = computed(() => filteredBids.value.filter((bid) => bid.bidStatus === 'completed'))
+const lostBids = computed(() => filteredBids.value.filter((bid) => bid.bidStatus === 'lost'))
 
 const stats = computed(() => {
   if (!selectedProviderId.value) {
-    return { total: 0, pending: 0, selected: 0, completed: 0 }
+    return { total: 0, pending: 0, selected: 0, completed: 0, lost: 0 }
   }
   const all = props.bids(selectedProviderId.value)
   return {
     total: all.length,
     pending: all.filter((b) => b.bidStatus === 'pending').length,
     selected: all.filter((b) => b.bidStatus === 'selected').length,
-    completed: all.filter((b) => b.bidStatus === 'completed').length
+    completed: all.filter((b) => b.bidStatus === 'completed').length,
+    lost: all.filter((b) => b.bidStatus === 'lost').length
   }
 })
 
@@ -94,7 +97,7 @@ function formatDate(isoString) {
         </label>
       </div>
 
-      <div v-if="selectedProviderId" class="stats-grid mini">
+      <div v-if="selectedProviderId" class="stats-grid mini five">
         <article class="stat-card">
           <Clock :size="18" />
           <span>报价总数</span>
@@ -114,6 +117,11 @@ function formatDate(isoString) {
           <Star :size="18" />
           <span>已完成</span>
           <strong>{{ stats.completed }}</strong>
+        </article>
+        <article class="stat-card">
+          <ThumbsDown :size="18" />
+          <span>未中标</span>
+          <strong>{{ stats.lost }}</strong>
         </article>
       </div>
     </section>
@@ -253,6 +261,59 @@ function formatDate(isoString) {
               <CheckCircle2 :size="16" />
               标记已完成
             </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel bid-section lost-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-tag lost">
+              <ThumbsDown :size="16" />
+              未中标
+            </span>
+            <p class="section-desc">需求已成交给其他服务者</p>
+          </div>
+          <strong class="count-badge">{{ lostBids.length }} 条</strong>
+        </div>
+
+        <div v-if="!lostBids.length" class="empty-state">暂无未中标的报价。</div>
+
+        <article v-for="bid in lostBids" :key="bid.id" class="bid-record-card lost">
+          <header>
+            <div>
+              <span class="type-badge">{{ bid.request?.type }}</span>
+              <h3>{{ bid.request?.area }}</h3>
+            </div>
+            <span :class="['status-pill', bid.request?.status]">
+              {{ requestStatuses[bid.request?.status] }}
+            </span>
+          </header>
+
+          <p class="description">{{ bid.request?.description }}</p>
+
+          <dl class="meta-grid">
+            <div>
+              <dt>期望时间</dt>
+              <dd>{{ bid.request?.expectedTime }}</dd>
+            </div>
+            <div>
+              <dt>预算</dt>
+              <dd>{{ bid.request?.budget }}</dd>
+            </div>
+            <div>
+              <dt>我的报价</dt>
+              <dd>{{ bid.amount }}</dd>
+            </div>
+            <div>
+              <dt>报价时间</dt>
+              <dd>{{ formatDate(bid.createdAt) }}</dd>
+            </div>
+          </dl>
+
+          <div class="promise-row">
+            <span class="promise-label">我的承诺：</span>
+            <p>{{ bid.promise }}</p>
           </div>
         </article>
       </section>

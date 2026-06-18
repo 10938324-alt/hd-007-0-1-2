@@ -77,10 +77,10 @@ export function useBoardStore() {
         const isSelected = request?.selectedBidId === bid.id
         let status = 'pending'
         if (request) {
-          if (request.status === 'completed' && isSelected) {
-            status = 'completed'
-          } else if (request.status === 'matched' && isSelected) {
-            status = 'selected'
+          if (request.status === 'completed') {
+            status = isSelected ? 'completed' : 'lost'
+          } else if (request.status === 'matched') {
+            status = isSelected ? 'selected' : 'lost'
           }
         }
         return {

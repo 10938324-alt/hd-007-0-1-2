@@ -756,6 +756,10 @@ dd {
   margin: 0;
 }
 
+.stats-grid.mini.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .stats-grid.mini .stat-card {
   min-height: 80px;
   padding: 14px;
@@ -799,6 +803,11 @@ dd {
   background: #f4eef8;
 }
 
+.section-tag.lost {
+  color: var(--red);
+  background: #fbecea;
+}
+
 .section-desc {
   margin: 6px 0 0;
   color: var(--muted);
@@ -834,6 +843,18 @@ dd {
 .bid-record-card.completed {
   background: #faf6fd;
   border-color: #d4c4dc;
+}
+
+.bid-record-card.lost {
+  background: #fbf3f1;
+  border-color: #e7c9c3;
+  opacity: 0.9;
+}
+
+.bid-record-card.lost .description,
+.bid-record-card.lost dd:not(.my-amount),
+.bid-record-card.lost h3 {
+  color: #6a564f;
 }
 
 .my-amount {
@@ -913,6 +934,10 @@ dd {
   border-left: 4px solid var(--green);
 }
 
+.lost-section {
+  border-left: 4px solid var(--red);
+}
+
 .completed-section {
   border-left: 4px solid #9a7da9;
 }
@@ -922,7 +947,8 @@ dd {
     grid-template-columns: 1fr;
   }
 
-  .stats-grid.mini {
+  .stats-grid.mini,
+  .stats-grid.mini.five {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -932,7 +958,8 @@ dd {
 }
 
 @media (max-width: 760px) {
-  .stats-grid.mini {
+  .stats-grid.mini,
+  .stats-grid.mini.five {
     grid-template-columns: 1fr 1fr;
   }
 }
