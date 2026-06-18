@@ -69,6 +69,30 @@ export function useBoardStore() {
     [...providerStats.value].sort((a, b) => b.rankScore - a.rankScore || b.completedDeals - a.completedDeals)
   )
 
+  const providerBids = computed(() => (providerId) => {
+    return state.bids
+      .filter((bid) => bid.providerId === providerId)
+      .map((bid) => {
+        const request = state.requests.find((req) => req.id === bid.requestId)
+        const isSelected = request?.selectedBidId === bid.id
+        let status = 'pending'
+        if (request) {
+          if (request.status === 'completed' && isSelected) {
+            status = 'completed'
+          } else if (request.status === 'matched' && isSelected) {
+            status = 'selected'
+          }
+        }
+        return {
+          ...bid,
+          request,
+          isSelected,
+          bidStatus: status
+        }
+      })
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+  })
+
   function addRequest(payload) {
     state.requests.unshift({
       id: createId('req'),
@@ -142,6 +166,7 @@ export function useBoardStore() {
     requestsWithBids,
     providerStats,
     leaderboard,
+    providerBids,
     addRequest,
     addProvider,
     addBid,

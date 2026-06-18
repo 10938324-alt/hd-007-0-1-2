@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import {
+  BriefcaseBusiness,
   ClipboardList,
   HandCoins,
   RotateCcw,
@@ -13,6 +14,7 @@ import ProviderForm from './components/ProviderForm.vue'
 import RequestBoard from './components/RequestBoard.vue'
 import LeaderboardPanel from './components/LeaderboardPanel.vue'
 import ProviderDirectory from './components/ProviderDirectory.vue'
+import ProviderWorkbench from './components/ProviderWorkbench.vue'
 import { useBoardStore } from './stores/useBoardStore'
 
 const store = useBoardStore()
@@ -21,6 +23,7 @@ const activeTab = ref('requests')
 const tabs = [
   { id: 'requests', label: '需求竞价', icon: ClipboardList },
   { id: 'providers', label: '服务者入驻', icon: UsersRound },
+  { id: 'workbench', label: '服务者工作台', icon: BriefcaseBusiness },
   { id: 'leaderboard', label: '达人榜', icon: Star }
 ]
 
@@ -92,6 +95,14 @@ const stats = computed(() => {
     <section v-else-if="activeTab === 'providers'" class="workspace two-column">
       <ProviderForm @submit="store.addProvider" />
       <ProviderDirectory :providers="store.providerStats.value" />
+    </section>
+
+    <section v-else-if="activeTab === 'workbench'" class="workspace">
+      <ProviderWorkbench
+        :providers="store.state.providers"
+        :bids="store.providerBids.value"
+        @complete="store.completeRequest"
+      />
     </section>
 
     <section v-else class="workspace">
