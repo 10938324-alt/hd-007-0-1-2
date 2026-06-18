@@ -360,9 +360,26 @@ function formatDate(isoString) {
             </div>
             <div>
               <dt>完成时间</dt>
-              <dd>{{ formatDate(bid.createdAt) }}</dd>
+              <dd>{{ formatDate(bid.request?.completedAt) }}</dd>
             </div>
           </dl>
+
+          <div class="contact-panel">
+            <div class="contact-header">
+              <Phone :size="18" />
+              <strong>需求方联系方式</strong>
+            </div>
+            <div class="contact-info">
+              <div class="contact-item">
+                <UserRound :size="16" />
+                <span>{{ bid.request?.ownerName }}</span>
+              </div>
+              <div class="contact-item">
+                <Phone :size="16" />
+                <span class="contact-value">{{ bid.request?.contact }}</span>
+              </div>
+            </div>
+          </div>
 
           <div class="promise-row">
             <span class="promise-label">我的承诺：</span>
